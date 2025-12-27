@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="home.css">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: #a281ce;
+    }
+
+    
+    .bmi-card {
+      max-width: 380px;
+      margin: 60px auto;
+      background: #fff;
+      padding: 30px;
+      border-radius: 30px;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+
+    .bmi-card h3 {
+      color: #4a148c;
+      margin-bottom: 5px;
+      font-weight: bold;
+    }
+
+    #resultBox {
+      display: none;
+      margin-top: 15px;
+      padding: 15px;
+      border-radius: 15px;
+      background: #f3e5f5;
+    }
+
+    .history {
+      margin-top: 15px;
+      padding-top: 10px;
+      font-size: 0.8rem;
+      color: #777;
+      border-top: 1px solid #eee;
+    }
+  </style>
+</head>
+<body>
+
+
+  <nav class="navbar navbar-expand-lg">
+    <div class="container">
+      <a class="navbar-brand fw-bold text-white">GYM</a>
+      <div class="ms-auto d-flex gap-3">
+        <a class="nav-link" href="home.html">Home</a>
+        <a class="nav-link" href="Calculator.html">Calculator</a>
+        <a class="nav-link" href="AboutUs.html">About</a>
+        <a class="nav-link" href="contact.html">Contact Us</a>
+      </div>
+    </div>
+  </nav>
+
+
+  
+  <div class="bmi-card">
+    <h3>BMI Calculator</h3>
+    <p class="text-muted">Easily calculate your body mass index</p>
+
+    <input id="weight" type="number" class="form-control mb-2" placeholder="Weight (kg)">
+    <input id="height" type="number" class="form-control mb-2" placeholder="Height (cm)">
+
+    <button class="btn btn-primary w-100 mt-2" style="background:linear-gradient(to right,#6f42c1,#512da8);border:none;"
+            onclick="calculateBMI()">
+      Calculate BMI
+    </button>
+
+    <div id="resultBox">
+      <small style="color:#6f42c1;font-weight:bold;">Your Score:</small>
+      <h2 id="bmiValue" style="margin:5px 0;color:#4a148c;"></h2>
+      <span id="bmiStatus" class="badge rounded-pill px-3 py-2" style="background:#6f42c1;"></span>
+    </div>
+
+    <div class="history">
+      <span id="historyText">No history available</span>
+    </div>
+  </div>
+   <footer class="footer" id="footer">
+    <div class="container">
+        <div class="row text-center text-md-start">
+
+            <div class="col-md-4 mb-3">
+                <h5 class="fw-bold">GYM</h5>
+                <p class="small">
+                    Build strength, improve health, and transform your lifestyle with us.
+                </p>
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <h6 class="fw-bold">Quick Links</h6>
+                <ul class="list-unstyled">
+                    <li><a href="#" onclick="navigate('home')">Home</a></li>
+                    <li><a href="#" onclick="scrollToBMI('Calculator')">Calculator</a></li>
+                    <li><a href="#" onclick="navigate('AboutUs')">About</a></li>
+                    <li><a href="#" onclick="scrollToFooter('contact')">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <h6 class="fw-bold">Contact Info</h6>
+                <p class="small mb-1">📍 Amman, Jordan</p>
+                <p class="small mb-1">📧 info@gym.com</p>
+                <p class="small">📞 +962 7 0000 0000</p>
+            </div>
+
+        </div>
+
+        <hr class="footer-line">
+
+        <p class="text-center small mb-0">
+            © 2025 GYM. All Rights Reserved.
+        </p>
+    </div>
+</footer>
+  <script>
+    
+    function calculateBMI() {
+      var weightInput = document.getElementById("weight");
+      var heightInput = document.getElementById("height");
+
+      var weight = Number(weightInput.value);
+      var heightCm = Number(heightInput.value);
+
+      if (weight <= 0 || heightCm <= 0) {
+        alert("Please enter valid numbers!");
+        return;
+      }
+
+      var heightM = heightCm / 100;
+      var bmi = weight / (heightM * heightM);
+      bmi = bmi.toFixed(1);
+
+      var status;
+      if (bmi < 18.5) {
+        status = "Underweight";
+      } else if (bmi < 25) {
+        status = "Normal Weight";
+      } else if (bmi < 30) {
+        status = "Overweight";
+      } else {
+        status = "Obese";
+      }
+
+      document.getElementById("bmiValue").textContent = bmi;
+      document.getElementById("bmiStatus").textContent = status;
+      document.getElementById("resultBox").style.display = "block";
+
+      var historyText = "Last measurement: " + bmi + " (" + status + ")";
+      localStorage.setItem("bmi_history", historyText);
+      document.getElementById("historyText").textContent = historyText;
+    }
+
+    
+    window.onload = function () {
+      var saved = localStorage.getItem("bmi_history");
+      if (saved) {
+        document.getElementById("historyText").textContent = saved;
+      }
+    };
+
+
+  </script>
+</body>
+</html>

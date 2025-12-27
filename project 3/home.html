@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitLife - Home</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="home.css">
+</head>
+<body>
+
+<!-- ================= NAVBAR ================= -->
+ <nav class="navbar navbar-expand-lg">
+
+    <div class="container">
+
+        <a class="navbar-brand fw-bold text-white">GYM</a>
+
+        <div class="ms-auto d-flex gap-3">
+
+            <a class="nav-link" href="home.html">Home</a>
+
+            <a class="nav-link" href="Calculator.html">Calculator</a>
+
+            <a class="nav-link" href="AboutUs.html">About</a>
+
+            <a class="nav-link" href="contact.html">Contact Us</a>
+
+        </div>
+
+    </div>
+
+</nav>
+
+<!-- ================= HOME PAGE ================= -->
+<div id="home" class="page active-page">
+    <div class="white-card">
+
+        <!-- HERO SECTION -->
+        <div class="row align-items-center mb-5">
+            <div class="col-md-6">
+                <h1 class="fw-bold mb-3" style="color:#4a148c;">
+                    Build Your Body, Boost Your Life
+                </h1>
+                <p class="text-muted mb-4">
+                    Join our gym and start your transformation today.
+                    Train smarter, feel stronger, live healthier.
+                </p>
+                <button class="btn-purple me-2">Join Now</button>
+                <button class="btn btn-outline-secondary">View Programs</button>
+            </div>
+            <div class="col-md-6 text-center">
+                <img src="https://i.pinimg.com/736x/65/88/85/658885eb8401a2b2551ec8c71942f9c6.jpg"
+                     alt="Gym Training"
+                     class="img-fluid rounded-4">
+            </div>
+        </div>
+
+        <!-- SERVICES -->
+        <div class="row text-center mb-3">
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 shadow-sm">
+                    <img src="https://cdn-icons-png.flaticon.com/512/2964/2964514.png" class="card-img-top mx-auto mt-3">
+                    <div class="card-body">
+                        <h5 class="fw-bold">Modern Equipment</h5>
+                        <p class="text-muted">Latest machines for strength & cardio training.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 shadow-sm">
+                    <img src="https://cdn-icons-png.flaticon.com/512/1071/1071228.png" class="card-img-top mx-auto mt-3">
+                    <div class="card-body">
+                        <h5 class="fw-bold">Professional Trainers</h5>
+                        <p class="text-muted">Certified trainers to guide every workout.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 shadow-sm">
+                    <img src="https://cdn-icons-png.flaticon.com/512/2907/2907253.png" class="card-img-top mx-auto mt-3">
+                    <div class="card-body">
+                        <h5 class="fw-bold">Nutrition Guidance</h5>
+                        <p class="text-muted">Personalized plans to match your goals.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- ================= FOOTER (CONTACT SECTION) ================= -->
+<footer class="footer" id="footer">
+    <div class="container">
+        <div class="row text-center text-md-start">
+
+            <div class="col-md-4 mb-3">
+                <h5 class="fw-bold">GYM</h5>
+                <p class="small">
+                    Build strength, improve health, and transform your lifestyle with us.
+                </p>
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <h6 class="fw-bold">Quick Links</h6>
+                <ul class="list-unstyled">
+                    <li><a href="#" onclick="navigate('home')">Home</a></li>
+                    <li><a href="#" onclick="scrollToBMI('Calculator')">Calculator</a></li>
+                    <li><a href="#" onclick="navigate('AboutUs')">About</a></li>
+                    <li><a href="#" onclick="scrollToFooter('contact')">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <h6 class="fw-bold">Contact Info</h6>
+                <p class="small mb-1">📍 Amman, Jordan</p>
+                <p class="small mb-1">📧 info@gym.com</p>
+                <p class="small">📞 +962 7 0000 0000</p>
+            </div>
+
+        </div>
+
+        <hr class="footer-line">
+
+        <p class="text-center small mb-0">
+            © 2025 GYM. All Rights Reserved.
+        </p>
+    </div>
+</footer>
+
+<!-- JS -->
+<script src="home.js"></script>
+</body>
+</html>
